@@ -1,24 +1,53 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="{% block lang %}en{% endblock %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}Bienvenue{% endblock %} | Arthur Benramdane</title>
+    <link rel="stylesheet" href="https://bootswatch.com/5/cerulean/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<div class="os">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+    <aside class="panel side">
+        <div class="brand">
+            <div class="orb"></div>
+            <p>Bienvenue a vous<br>Visiteur</p>
+        </div>
+        <nav class="menu">
+            <a class="nav-btn {{ app.request.attributes.get('_route') == 'app_homepage' ? 'active' : '' }}" href="{{ path('app_homepage') }}">Accueil</a>
+            <a class="nav-btn {{ app.request.attributes.get('_route') == 'app_curriculum_vitae' ? 'active' : '' }}" href="{{ path('app_curriculum_vitae') }}">CV</a>
+            <a class="nav-btn" href="#">E-Portfolio</a>
+            <a class="nav-btn" href="#">A propos de moi</a>
+            <hr class="sep">
+            <a class="nav-btn" href="#" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+    </aside>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
-</html>
+    <main class="panel main">
+        <header class="topbar">
+            <span class="pill" id="clock">--:--:--</span>
+            <h1>{% block header_title %}Bienvenue !{% endblock %}</h1>
+            <span class="pill">BUT1 RT · 2026/27</span>
+        </header>
+        <hr>
+
+        {% block content %}{% endblock %}
+
+        <hr>
+        <footer class="credits">
+            <p>© 2026 I Putu Arthur Benramdane — BUT1 R&amp;T, groupe TP A2</p>
+            <p>Licence Creative Commons : CC BY-NC-ND 4.0</p>
+            <p>Images libres de droits : Pixabay</p>
+        </footer>
+    </main>
+</div>
+
+{% block javascripts %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/clock.js"></script>
+{% endblock %}
+</body>
+</html> 

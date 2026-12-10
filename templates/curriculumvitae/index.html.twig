@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block lang %}fr{% endblock %}
+{% block title %}Mon CV{% endblock %}
+{% block header_title %}Mon CV{% endblock %}
+
+{% block content %}
+    <section class="says-box cv-head">
+        <strong>Technicien·ne Réseaux et Télécommunications</strong><br>
+        Je recherche une alternance en administration réseau et cybersécurité.
+    </section>
+
+    <div class="cv-block">
+        <h2 class="section-title">Formations</h2>
+        <div class="cv-item"><strong>BUT Réseaux et Télécommunications</strong> — IUT de [ville] <small>2026 – 2029</small><br>Première année en cours.</div>
+        <div class="cv-item"><strong>Baccalauréat [série]</strong> — Lycée [nom] <small>2026</small></div>
+    </div>
+
+    <div class="cv-block">
+        <h2 class="section-title">Expériences Professionnelles</h2>
+        <div class="cv-item"><strong>[Poste]</strong> — [Entreprise] <small>[dates]</small><br>[Ce que tu as fait en une phrase.]</div>
+    </div>
+
+    <div class="cv-block">
+        <h2 class="section-title">Compétences</h2>
+        <div class="infos">
+            <span class="pill">Réseaux (TCP/IP)</span>
+            <span class="pill">Symfony / PHP</span>
+            <span class="pill">HTML / CSS</span>
+            <span class="pill">Git</span>
+        </div>
+    </div>
+
+    <hr>
+    <h2 class="section-title">Télécharger mon CV</h2>
+
+    {% for message in app.flashes('error') %}
+        <p class="says-box">{{ message }}</p>
+    {% endfor %}
+
+    {% if visitor %}
+        <p>Merci {{ visitor.prenom }} ! Tu peux maintenant télécharger mon CV :</p>
+        <a class="btn btn-primary" href="{{ path('app_cv_download', {format: 'pdf'}) }}">Télécharger en PDF</a>
+        <a class="btn btn-primary" href="{{ path('app_cv_download', {format: 'docx'}) }}">Télécharger en DOCX</a>
+    {% else %}
+        <p>Remplis ce formulaire pour accéder au téléchargement.</p>
+
+        {% if errors %}
+            <div class="says-box">
+                {% for e in errors %}{{ e }}<br>{% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_curriculum_vitae') }}" class="cv-form" novalidate>
+            <div>
+                <label for="nom">Nom *</label>
+                <input class="form-control" type="text" id="nom" name="nom" value="{{ data.nom }}" required>
+            </div>
+            <div>
+                <label for="prenom">Prénom *</label>
+                <input class="form-control" type="text" id="prenom" name="prenom" value="{{ data.prenom }}" required>
+            </div>
+            <div>
+                <label for="email">E-mail *</label>
+                <input class="form-control" type="email" id="email" name="email" value="{{ data.email }}" required>
+            </div>
+            <div>
+                <label for="organisation">Entreprise / établissement</label>
+                <input class="form-control" type="text" id="organisation" name="organisation" value="{{ data.organisation }}">
+            </div>
+            <div class="full">
+                <button type="submit" class="btn btn-primary">Accéder au CV</button>
+            </div>
+        </form>
+    {% endif %}
+{% endblock %}
