@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos de moi{% endblock %}
+{% block header_title %}À propos de moi{% endblock %}
+
+{% block content %}
+    <section class="says-box">
+        Voici ce que j’aime faire en dehors des cours : mes loisirs, ma musique et les langues que je parle.
+    </section>
+
+    <div class="cv-block">
+        <h2 class="section-title">Mes loisirs</h2>
+        <div class="cards-grid">
+            {% for l in loisirs %}
+                <div class="card">
+                    <img class="card-img-top" src="/images/{{ l.image }}" alt="{{ l.titre }}">
+                    <div class="card-body">
+                        <h3 class="card-title">{{ l.titre }}</h3>
+                        <p class="card-text">{{ l.texte }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="cv-block">
+        <h2 class="section-title">Mes goûts musicaux</h2>
+        <div class="card">
+            <div class="card-body">
+                <p class="card-text">J’écoute surtout :</p>
+                <div class="infos">
+                    <span class="pill">Rap</span>
+                    <span class="pill">Électro</span>
+                    <span class="pill">Lo-fi</span>
+                </div>
+                <p class="card-text mt-4"><strong>Artistes du moment :</strong> Artiste 1, Artiste 2, Artiste 3</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cv-block">
+        <h2 class="section-title">Les langues que je maîtrise</h2>
+        {% for lg in langues %}
+            <div class="lang">
+                <div class="lang-top">
+                    <strong>{{ lg.nom }}</strong>
+                    <span class="pill">{{ lg.niveau }}</span>
+                </div>
+                <div class="bar"><span style="width: {{ lg.pct }}%"></span></div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

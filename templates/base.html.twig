@@ -18,9 +18,9 @@
         </div>
         <nav class="menu">
             <a class="nav-btn {{ app.request.attributes.get('_route') == 'app_homepage' ? 'active' : '' }}" href="{{ path('app_homepage') }}">Accueil</a>
-            <a class="nav-btn {{ app.request.attributes.get('_route') == 'app_curriculum_vitae' ? 'active' : '' }}" href="{{ path('app_curriculum_vitae') }}">CV</a>
+            <a class="nav-btn" href="{{ path('app_curriculum_vitae') }}">CV</a>
             <a class="nav-btn" href="#">E-Portfolio</a>
-            <a class="nav-btn" href="#">A propos de moi</a>
+            <a class="nav-btn" href="{{ path('app_apropos') }}">A propos de moi</a>
             <hr class="sep">
             <a class="nav-btn" href="#" target="_blank" rel="noopener">GitHub</a>
         </nav>

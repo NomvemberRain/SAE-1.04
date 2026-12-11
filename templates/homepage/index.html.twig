@@ -22,7 +22,7 @@
 
     <h2 class="section-title">Liens:</h2>
     <div class="tiles">
-        <a class="tile" href="#">CV</a>{# TODO : path('app_cv') #}
+        <a class="tile" href="{{ path('app_curriculum_vitae') }}">CV</a>{# TODO : path('app_cv') #}
         <a class="tile" href="#">E-Portfolio</a>{# TODO : path('app_portfolio') #}
         <a class="tile" href="#">GitHub</a>
     </div>
@@ -32,7 +32,7 @@
         <div class="card-header">En savoir plus sur moi</div>
         <div class="card-body">
             <p class="card-text">Curieux a propos de moi en dehors de l'école? Découvrez mes loisirs, mes passions et mes projets en images.</p>
-            <a href="#" class="btn btn-primary">Découvrir mon monde</a>{# TODO : path('app_about') #}
+            <a href="{{ path('app_apropos') }}" class="btn btn-primary">Découvrir mon monde</a>
         </div>
     </div>
 {% endblock %}

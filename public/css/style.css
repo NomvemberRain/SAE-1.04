@@ -120,3 +120,13 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.5);opacity:1;margin:22px 0}
 .form-control:focus{color:#fff;background:rgba(255,255,255,.28);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25);outline:0}
 button.btn-primary{cursor:pointer;font-family:inherit}
 @media (max-width:820px){.cv-form{grid-template-columns:1fr}}
+
+/* ---- Page À propos ---- */
+h1,h2,h3{color:var(--ink)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card-img-top{display:block;width:100%;height:170px;object-fit:cover;border-bottom:1px solid var(--edge)}
+.card-title{margin:0 0 6px;font-size:1.2rem}
+.lang{margin-bottom:14px}
+.lang-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid var(--edge);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 55%),#3fd0a8}
