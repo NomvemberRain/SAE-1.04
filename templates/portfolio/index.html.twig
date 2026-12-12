@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}E-Portfolio{% endblock %}
+{% block header_title %}E-Portfolio{% endblock %}
+
+{% block content %}
+    <section class="says-box">
+        Voici mon E-Portfolio de compétences. Pour chacune des trois compétences, tu trouveras mon
+        auto-évaluation, mes analyses réflexives et les preuves qui les appuient.
+    </section>
+
+    <hr>
+    <div class="tiles">
+        {% for slug, c in competences %}
+            <a class="tile" href="{{ path('app_portfolio_competence', {slug: slug}) }}">
+                <strong>{{ c.titre }}</strong>
+                <small>{{ c.intitule }}</small>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}

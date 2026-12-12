@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ c.titre }}{% endblock %}
+{% block header_title %}{{ c.titre }}{% endblock %}
+
+{% block content %}
+    <p><a class="btn btn-primary" href="{{ path('app_portfolio') }}">← Retour au E-Portfolio</a></p>
+
+    <section class="says-box">
+        <strong>{{ c.intitule }}</strong><br>
+        {{ c.resume }}
+    </section>
+
+    <div class="cv-block">
+        <h2 class="section-title">Auto-évaluation</h2>
+        <div class="lang-top">
+            <strong>{{ c.niveau }}</strong>
+            <span class="pill">{{ c.autoeval }} %</span>
+        </div>
+        <div class="bar"><span style="width: {{ c.autoeval }}%"></span></div>
+    </div>
+
+    <h2 class="section-title">Apprentissages critiques</h2>
+    {% for ac in c.apprentissages %}
+        <div class="card ac">
+            <div class="card-header">{{ ac.code }} — {{ ac.titre }}</div>
+            <div class="card-body">
+                <h3 class="card-title">Analyse réflexive</h3>
+                <p class="analyse">{{ ac.analyse|nl2br }}</p>
+
+                {% if ac.preuves %}
+                    <h3 class="card-title mt-4">Preuves</h3>
+                    <div class="proofs">
+                        {% for p in ac.preuves %}
+                            <figure>
+                                <a href="/images/preuves/{{ p.image }}" target="_blank" rel="noopener">
+                                    <img src="/images/preuves/{{ p.image }}" alt="{{ p.legende }}">
+                                </a>
+                                <figcaption>{{ p.legende }}</figcaption>
+                            </figure>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

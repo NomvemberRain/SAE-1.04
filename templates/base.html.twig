@@ -19,10 +19,10 @@
         <nav class="menu">
             <a class="nav-btn {{ app.request.attributes.get('_route') == 'app_homepage' ? 'active' : '' }}" href="{{ path('app_homepage') }}">Accueil</a>
             <a class="nav-btn" href="{{ path('app_curriculum_vitae') }}">CV</a>
-            <a class="nav-btn" href="#">E-Portfolio</a>
+            <a class="nav-btn" href="{{ path('app_portfolio') }}">E-Portfolio</a>
             <a class="nav-btn" href="{{ path('app_apropos') }}">A propos de moi</a>
             <hr class="sep">
-            <a class="nav-btn" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="nav-btn" href="https://github.com/NomvemberRain" target="_blank" rel="noopener">GitHub</a>
         </nav>
     </aside>
 
