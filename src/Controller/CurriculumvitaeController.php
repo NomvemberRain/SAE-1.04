@@ -53,7 +53,7 @@ final class CurriculumvitaeController extends AbstractController
             return $this->redirectToRoute('app_curriculum_vitae');
         }
 
-        $path = $this->getParameter('kernel.project_dir') . '/private/cv/cv.' . $format;
+        $path = $this->getParameter('kernel.project_dir') . '/private/cv.' . $format;
         if (!is_file($path)) {
             throw $this->createNotFoundException('Fichier introuvable.');
         }
