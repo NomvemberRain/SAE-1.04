@@ -27,6 +27,13 @@
             <div class="card-body">
                 <h3 class="card-title">Analyse réflexive</h3>
                 <p class="analyse">{{ ac.analyse|nl2br }}</p>
+                {% if ac.contextes is defined %}
+                        <h3 class="card-title mt-4">Contexte des preuves</h3>
+                        {% for c in ac.contextes %}
+                            <p class="analyse"><strong>{{ c.titre }} :</strong> {{ c.texte }}</p>
+                        {% endfor %}
+                {% endif %}
+
 
                 {% if ac.preuves %}
                     <h3 class="card-title mt-4">Preuves</h3>

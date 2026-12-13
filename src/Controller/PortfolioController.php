@@ -67,16 +67,30 @@ final class PortfolioController extends AbstractController
             'administrer' => [
                 'titre' => 'Administrer',
                 'intitule' => 'Administrer les réseaux et l’Internet',
-                'resume' => 'Résumé de ce que tu as appris sur cette compétence.',
-                'niveau' => 'Niveau à compléter',
-                'autoeval' => 60,
+                'resume' => 'Modules : R1.01b : initiation aux réseaux informatiques, R1.07 - Fondamentaux de la Programmation, SAE1.03 : découvrir un dispositif de transmission, R103 - Réseaux locaux et équipements actifs ',
+                'niveau' => 'Niveau',
+                'autoeval' => 80,
                 'apprentissages' => [
                     [
-                        'code' => 'AC 1',
-                        'titre' => 'Titre de l’apprentissage critique',
-                        'analyse' => 'Ton analyse réflexive.',
+                        'code' => 'AC 11.02',
+                        'titre' => "Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements de réseaux et télécommunications",
+                        'analyse' => 'Durant cette AC, la SAE 1.03 nous demandait d’établir un devis de la salle G07. Je me suis occupé de référencer les équipements réseau et d’en faire un tableau contenant diverses données sur ceux-ci. J’ai eu une sensation de facilité concernant le module R1.01b durant les TP. Le fait d’être en binôme m’a permis de me faire aider à certains moments d’hésitation. Cela m’a aussi aidé à valider certaines de mes compétences, quand je devais l’aider à mon tour. La partie chiffrage de la salle G07 m’a posé problème, parce que c’était la première fois que je faisais un devis. J’ai principalement mobilisé des connaissances de ma classe de terminale STI2D. L’écart par rapport au référentiel de compétences n’est donc pas si grand. J’ai su juste après que je pouvais configurer les adresses IP depuis l’interface des paramètres, plutôt que de passer par la commande « ncpa.cpl ». Cette commande pourrait me servir si je ne trouve pas l’option dans l’interface Windows. Afin d’approfondir cette AC sur l’aspect configuration réseau, je me suis mis à installer d’autres versions de l’OS Windows, pour mieux comprendre des architectures de systèmes numériques plus anciennes.',
+                        'contextes' => [
+                        [
+                            'titre' => 'R1.01b',
+                            'texte' => 'Deux machines ont été branchées par le biais d’un câble droit. La carte réseau détecte automatiquement le type de câble. On voit que leurs adresses IPv4 sont passées à des adresses en 169.254 par le mécanisme APIPA (Automatic Private IP Addressing), qui intervient lorsque le client DHCP ne parvient pas à obtenir une adresse IP valide depuis le serveur DHCP du réseau local. Comprendre ce mécanisme nous permet de mieux comprendre les principes de communication.',
+
+                        ],
+                        [
+                            'titre' => 'SAE 1.03',
+                            'texte' => 'Le chiffrage de cette salle m’a permis de mieux comprendre l’architecture d’un réseau informatique. Le fait d’avoir abouti à un chiffrage complet d’une salle informatique prouve la mise en pratique des connaissances apprises durant les autres modules. Je devais notamment vérifier la compatibilité et le format de chaque pièce pour répondre aux exigences et aux normes demandées.',
+
+                        ],
+                        ],
                         'preuves' => [
-                            ['legende' => 'Capture de la configuration', 'image' => 'administrer-1.jpg'],
+                            ['legende' => 'R1.01b : adresses APIPA entre deux machines', 'image' => 'administrer-1.jpg'],
+                            ['legende' => 'SAE 1.03 : chiffrage de la salle G07', 'image' => 'administrer-2.jpg'],
+
                         ],
                     ],
                 ],

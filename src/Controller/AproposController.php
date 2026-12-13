@@ -13,9 +13,9 @@ final class AproposController extends AbstractController
     {
         // Les données sont ici : pour modifier une section, change ces tableaux
         $loisirs = [
-            ['titre' => 'Jeux vidéo', 'texte' => 'J’aime jouer à tous les jeux vidéo.', 'image' => 'loisir-1.jpg'],
-            ['titre' => 'Sport', 'texte' => 'j’aime faire de la Capoeira', 'image' => 'loisir-2.jpg'],
-            ['titre' => 'Voyage', 'texte' => 'J’aime voyager et découvrir de nouveaux pays', 'image' => 'loisir-3.jpg'],
+            ['titre' => 'Jeux vidéo', 'texte' => 'J’aime jouer à tous les jeux vidéo (Horreur, FPS, Créatif, etc...)', 'image' => 'loisir-1.jpg'],
+            ['titre' => 'Sport', 'texte' => 'j’aime faire de la Capoeira et de la musculation', 'image' => 'loisir-2.jpg'],
+            ['titre' => 'Voyage', 'texte' => 'J’aime voyager et découvrir de nouveaux pays, surtout ceux en Asie', 'image' => 'loisir-3.jpg'],
         ];
 
         $langues = [
