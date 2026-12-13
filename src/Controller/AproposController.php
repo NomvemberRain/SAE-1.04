@@ -13,15 +13,15 @@ final class AproposController extends AbstractController
     {
         // Les données sont ici : pour modifier une section, change ces tableaux
         $loisirs = [
-            ['titre' => 'Informatique', 'texte' => 'J’aime bidouiller des sites et des réseaux.', 'image' => 'loisir-1.jpg'],
-            ['titre' => 'Sport', 'texte' => 'À remplacer par ton sport ou ton activité.', 'image' => 'loisir-2.jpg'],
-            ['titre' => 'Voyage', 'texte' => 'À remplacer par une passion ou un projet.', 'image' => 'loisir-3.jpg'],
+            ['titre' => 'Jeux vidéo', 'texte' => 'J’aime jouer à tous les jeux vidéo.', 'image' => 'loisir-1.jpg'],
+            ['titre' => 'Sport', 'texte' => 'j’aime faire de la Capoeira', 'image' => 'loisir-2.jpg'],
+            ['titre' => 'Voyage', 'texte' => 'J’aime voyager et découvrir de nouveaux pays', 'image' => 'loisir-3.jpg'],
         ];
 
         $langues = [
-            ['nom' => 'Français', 'niveau' => 'Langue maternelle', 'pct' => 100],
-            ['nom' => 'Anglais', 'niveau' => 'B2', 'pct' => 70],
-            ['nom' => 'Espagnol', 'niveau' => 'A2', 'pct' => 35],
+            ['nom' => 'Indonésien', 'niveau' => 'Langue maternelle', 'pct' => 100],
+            ['nom' => 'Français', 'niveau' => 'C1', 'pct' => 100],
+            ['nom' => 'Anglais', 'niveau' => 'B2+', 'pct' => 89], //pct = niveau de barre
         ];
 
         return $this->render('apropos/index.html.twig', [
