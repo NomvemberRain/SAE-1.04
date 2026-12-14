@@ -390,3 +390,52 @@ html[data-theme="ciel"] .credits p,
 html[data-theme="ciel"] small,
 html[data-theme="ciel"] figcaption{color:#1c4f85}
 
+/* ---- Thème Ciel : effets (nuages, soleil, scintillements) ---- */
+.sky-fx{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+html[data-theme="ciel"] .sky-fx{display:block}
+html[data-theme="ciel"] .os{position:relative;z-index:1}
+.sky-layer{position:absolute;inset:0;will-change:transform;transition:transform .25s ease-out}
+
+/* soleil + rayons */
+.sky-sun{
+  position:absolute;top:-30vw;left:-26vw;width:62vw;height:62vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.45) 22%,rgba(255,255,255,0) 62%);
+  animation:sky-pulse 7s ease-in-out infinite;
+}
+.sky-rays{
+  position:absolute;top:-30vw;left:-26vw;width:62vw;height:62vw;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.30) 0 3deg,rgba(255,255,255,0) 3deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);
+  mask-image:radial-gradient(circle,#000 0,transparent 68%);
+  animation:sky-spin 120s linear infinite;
+}
+@keyframes sky-pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes sky-spin{to{transform:rotate(360deg)}}
+
+/* nuages qui défilent */
+.sky-cloud{
+  position:absolute;left:-50vw;border-radius:50%;
+  width:var(--w);height:var(--h);opacity:var(--o);
+  background:
+    radial-gradient(ellipse at 30% 55%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%),
+    radial-gradient(ellipse at 68% 42%,rgba(255,255,255,.85),rgba(255,255,255,0) 58%),
+    radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%);
+  filter:blur(14px);
+  animation:sky-drift linear infinite;
+}
+@keyframes sky-drift{from{transform:translateX(0)}to{transform:translateX(165vw)}}
+
+/* scintillements */
+.sky-sparkle{
+  position:absolute;width:var(--s);height:var(--s);opacity:0;
+  background:
+    linear-gradient(#fff,#fff) center/100% 2px no-repeat,
+    linear-gradient(#fff,#fff) center/2px 100% no-repeat;
+  filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(120,190,255,.8));
+  animation:sky-twinkle ease-in-out infinite;
+}
+@keyframes sky-twinkle{
+  0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}
+  50%{opacity:1;transform:scale(1) rotate(45deg)}
+}
+@media (prefers-reduced-motion:reduce){.sky-fx{display:none !important}}
